@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Predictor - ML Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>📈 Stock Price Predictor</h1>
+            <p class="subtitle">Machine Learning-Based Stock Price Prediction</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="form-group">
+                    <label for="stockSymbol">Enter Stock Symbol:</label>
+                    <input 
+                        type="text" 
+                        id="stockSymbol" 
+                        placeholder="e.g., AAPL, GOOGL, MSFT"
+                        autocomplete="off"
+                        maxlength="5"
+                    >
+                    <button id="predictBtn" class="btn btn-primary">Predict Price</button>
+                </div>
+            </section>
+
+            <!-- Sample Symbols Section -->
+            <section class="samples-section">
+                <h3>📊 Try These Popular Stocks:</h3>
+                <div class="sample-buttons">
+                    <button class="btn btn-sample" data-symbol="AAPL">Apple (AAPL)</button>
+                    <button class="btn btn-sample" data-symbol="GOOGL">Google (GOOGL)</button>
+                    <button class="btn btn-sample" data-symbol="MSFT">Microsoft (MSFT)</button>
+                    <button class="btn btn-sample" data-symbol="TSLA">Tesla (TSLA)</button>
+                    <button class="btn btn-sample" data-symbol="AMZN">Amazon (AMZN)</button>
+                    <button class="btn btn-sample" data-symbol="META">Meta (META)</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-card">
+                    <h2 id="resultSymbol">Stock: ---</h2>
+                    
+                    <div class="result-grid">
+                        <!-- Current Price -->
+                        <div class="result-item">
+                            <span class="result-label">Current Price:</span>
+                            <span class="result-value" id="currentPrice">-</span>
+                        </div>
+
+                        <!-- Predicted Price -->
+                        <div class="result-item">
+                            <span class="result-label">Predicted Price:</span>
+                            <span class="result-value predicted" id="predictedPrice">-</span>
+                        </div>
+
+                        <!-- Price Change -->
+                        <div class="result-item">
+                            <span class="result-label">Price Change:</span>
+                            <span class="result-value" id="priceChange">-</span>
+                        </div>
+
+                        <!-- Percentage Change -->
+                        <div class="result-item">
+                            <span class="result-label">Change %:</span>
+                            <span class="result-value" id="changePercent">-</span>
+                        </div>
+
+                        <!-- Prediction Date -->
+                        <div class="result-item full-width">
+                            <span class="result-label">Predicted For:</span>
+                            <span class="result-value" id="predictionDate">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Prediction Status -->
+                    <div id="predictionStatus" class="prediction-status"></div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="errorSection" class="error-section hidden">
+                <div class="error-card">
+                    <h3>⚠️ Error</h3>
+                    <p id="errorMessage"></p>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="loadingSection" class="loading-section hidden">
+                <div class="loader"></div>
+                <p>Making prediction...</p>
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="footer">
+            <p>🤖 Built with Python Flask + Machine Learning (Linear Regression)</p>
+            <p class="info-text">Backend: Flask API | Frontend: HTML/CSS/JavaScript</p>
+            <p class="disclaimer">⚠️ Disclaimer: This is a prediction model for educational purposes only. Not for investment decisions.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
